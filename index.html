@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zitian Chen</title>
+<link rel="icon" href="favicon.svg?v=4" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=5">
+<style>
+html.entering {background:#0a2c35}
+.entering body:before {content:"";position:fixed;inset:0;z-index:999;background:#0a2c35;pointer-events:none}
+#opening {position:fixed;inset:0;width:100%;height:100%;z-index:1000;pointer-events:none}
+#opening-cap {position:fixed;left:0;right:0;bottom:17vh;z-index:1001;margin:0;text-align:center;font:300 clamp(24px,2.6vw,40px)/1.25 "Geist",system-ui,sans-serif;letter-spacing:-.01em;color:#f6f1e8;pointer-events:none;padding:0 24px}
+#opening-cap span{display:inline-block;opacity:0;filter:blur(6px);translate:0 8px;transition:opacity .6s,filter .6s,translate .6s}
+#opening-cap.on span{opacity:1;filter:none;translate:0 0}
+#opening-skip {position:fixed;right:28px;bottom:24px;z-index:1001;font:500 11px "Geist Mono",monospace;letter-spacing:.06em;color:#9c9890;background:none;border:0;border-bottom:1px solid #3a3936;padding:4px 0;cursor:pointer}
+#opening-skip:hover{color:#f6f1e8}
+.entering.in-orbit body:before {display:none}
+</style>
+<script>
+if ((!location.hash || location.hash==='#home') && !matchMedia('(prefers-reduced-motion: reduce)').matches &&
+    performance.getEntriesByType('navigation')[0]?.type!=='back_forward') {
+  // a reload used to restore the old scroll position, which skipped the intro: start at the top instead
+  if('scrollRestoration' in history)history.scrollRestoration='manual';scrollTo(0,0);
+  document.documentElement.classList.add('entering');
+  setTimeout(()=>document.documentElement.classList.remove('entering'),8600);
+}
+</script>
+<script defer src="opening.js?v=96"></script>
+<meta name="description" content="Zitian Chen, MS in Artificial Intelligence at Columbia. I build AI agents, design the benchmarks that catch them failing, and test whether networks can keep learning after training ends.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Doto:wght@600..900&family=Geist:wght@400..600&family=Geist+Mono:wght@400..600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=108"></head>
+<body data-form="0">
+<a class="skip" href="#index">Skip to the list</a>
+<div id="bands" aria-hidden="true"></div>
+<canvas id="gl" aria-hidden="true"></canvas>
+<div id="hit" aria-hidden="true"></div>
+<div id="tip" aria-hidden="true"></div>
+<div id="nodes" aria-label="Research interests on the ring"></div>
+<p id="between" aria-hidden="true"></p>
+<svg id="leaders" aria-hidden="true"></svg>
+<nav id="lobeLabels" aria-label="Projects on the brain map"></nav>
+<div id="scrub" aria-hidden="true">
+ <div class="sh"><span>brain.sequence</span><span id="scrubT">0 ms</span></div>
+ <div class="tracks"><div><span>turn · solid</span><i style="left:0;width:34%"></i></div><div><span>hollow · line drawing</span><i style="left:36%;width:22%"></i></div><div><span>labels draw</span><i style="left:50%;width:42%"></i></div><b id="playhead"></b></div>
+ <p>scroll scrubs the sequence · each region stands for one project: a map of the work, not anatomy</p>
+</div>
+
+<!-- small captions pinned to the dot figures (world coordinates of each form) -->
+<div class="ov" aria-hidden="true">
+ <span data-form="1" data-x="-.95" data-y="1.07" id="caName" class="tag">4 puzzle types</span>
+ <span data-form="1" data-x=".95" data-y="1.07" class="r" id="caMode">0 / 4 runs checked</span>
+ <span data-form="1" data-x="0" data-y="-1.12" class="c hint">illustrative replay · 4 types, then 16 of the 20 · every puzzle in the dataset is verified by execution</span>
+ <span data-form="2" data-x="0" data-y="-1.12" class="c hint">ubiquitin, RCSB PDB 1UBQ · the task and the log are illustrative</span>
+ <span data-form="3" data-x="-1.03" data-y=".86" class="tag">01 · see</span>
+ <span data-form="3" data-x="-1.03" data-y=".22" class="hint">image #138 · illustrative drawing</span>
+ <span data-form="3" data-x="-.36" data-y="1.06" class="tag">02 · record · 17 channels</span>
+ <span data-form="3" data-x="1.08" data-y="1.06" class="r" id="eegN">1 trial</span>
+ <span data-form="3" data-x="-.36" data-y=".11" class="dsk">0 ms · image appears</span>
+ <span data-form="3" data-x="1.08" data-y=".11" class="r dsk">600 ms</span>
+ <span data-form="3" data-x="-.30" data-y="-.06" class="tag">03 · encode</span>
+ <span data-form="3" data-x=".56" data-y="-.13" class="dsk">EEG → one image-feature vector</span>
+ <span data-form="3" data-x="-1.08" data-y="-.33" class="tag">04 · compare with 200 images</span>
+ <span data-form="3" data-x="-1.08" data-y="-.90" class="hint dsk">brighter = closer match</span>
+ <span data-form="3" data-x=".52" data-y="-.26" class="tag">05 · read back</span>
+ <span data-form="3" data-x=".52" data-y="-.90" class="dsk" id="eegHit">best match: image #138</span>
+ <span data-form="3" data-x="0" data-y="-1.06" class="c hint">drawing and signal are illustrative · accuracies are measured</span>
+ <span data-form="4" data-x="-1.05" data-y="0.71" class="tag">01 · Task</span>
+ <span data-form="4" data-x="-1.05" data-y="0.65" class="dsk">A task with no shortcut</span>
+ <span data-form="4" data-x="-1.05" data-y="0.13" class="hint">drop any clue → exactly 1 in 16, proved</span>
+ <span data-form="4" data-x="0.11" data-y="0.71" class="tag">02 · Stage R · represent</span>
+ <span data-form="4" data-x="0.11" data-y="0.65" class="dsk">Can a standard GRU hold the answer?</span>
+ <span data-form="4" data-x="0.11" data-y="0.13" class="hint">passes: 0.73 vs a 0.70 bar, H64 and H256</span>
+ <span data-form="4" data-x="-1.05" data-y="-0.21" class="tag">03 · Stage L · learn</span>
+ <span data-form="4" data-x="-1.05" data-y="-0.27" class="dsk">Does training find it?</span>
+ <span data-form="4" data-x="-1.05" data-y="-0.79" class="hint">13 of 42 learned · three-clue runs 0 / 18</span>
+ <span data-form="4" data-x="0.11" data-y="-0.21" class="tag">04 · Diagnosis</span>
+ <span data-form="4" data-x="0.11" data-y="-0.27" class="dsk">Why not?</span>
+ <span data-form="4" data-x="0.11" data-y="-0.79" class="hint">the solution exists, out of training’s reach</span>
+ <span data-form="4" data-x="-.53" data-y="0.50" class="dsk">direction now</span>
+ <span data-form="4" data-x="-.53" data-y="0.38" class="dsk">previous direction</span>
+ <span data-form="4" data-x="-.53" data-y="0.26" class="dsk">its feedback</span>
+ <span data-form="4" data-x=".66" data-y="0.50" class="dsk">36 units, hand-set</span>
+ <span data-form="4" data-x=".66" data-y="0.42" class="dsk">inside H64, H256</span>
+ <span data-form="4" data-x=".66" data-y="0.34" class="dsk">rest zero-coupled</span>
+ <span data-form="4" data-x=".11" data-y=".48" class="r dsk">input</span>
+ <span data-form="4" data-x="-0.950" data-y="-0.374" class="r dsk">T1</span>
+ <span data-form="4" data-x="-0.950" data-y="-0.430" class="r dsk">T2</span>
+ <span data-form="4" data-x="-0.950" data-y="-0.486" class="r dsk">T2x</span>
+ <span data-form="4" data-x="-0.950" data-y="-0.542" class="r dsk">T3a</span>
+ <span data-form="4" data-x="-0.950" data-y="-0.598" class="r dsk">T3b</span>
+ <span data-form="4" data-x="-0.950" data-y="-0.654" class="r dsk">T3b′</span>
+ <span data-form="4" data-x="-0.950" data-y="-0.710" class="r dsk">T3c</span>
+ <span data-form="4" data-x="-0.853" data-y="-0.330" class="c dsk">H64</span>
+ <span data-form="4" data-x="-0.655" data-y="-0.330" class="c dsk">H256</span>
+ <span data-form="4" data-x="-.42" data-y="-.40" class="dsk">bright = learned</span>
+ <span data-form="4" data-x="-.42" data-y="-.47" class="dsk">grey = stayed at chance</span>
+ <span data-form="4" data-x="-.42" data-y="-.64" class="dsk">← three clues: 0 / 18</span>
+ <span data-form="4" data-x=".16" data-y="-.31" class="dsk">trained weights moved at most 2.9</span>
+ <span data-form="4" data-x=".16" data-y="-.48" class="dsk">hand-built solution uses weights up to 80</span>
+ <span data-form="4" data-x=".16" data-y="-.655" class="c dsk">0</span>
+ <span data-form="4" data-x="1.02" data-y="-.655" class="c dsk">80</span>
+ <span data-form="4" data-x="0" data-y="-.98" class="c hint">from the Stage R and Stage L reports · runs, weights and scores are measured · the ring task is animated</span>
+ </div>
+
+<header>
+ <a class="logo" href="#home">Zitian Chen</a>
+ <nav class="top" aria-label="Elsewhere"><a href="https://github.com/TeyeHanC" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/zitian-chen-209ba7421" target="_blank" rel="noopener">LinkedIn</a><a href="#index">CV</a></nav>
+</header>
+<nav class="rail" aria-label="Screens">
+ <a href="#home">Home</a><a href="#captcha">Agents</a><a href="#prime">AI4Science</a><a href="#eeg">NeuroAI</a><a href="#d131">Learning</a><a href="#index">Index</a><a href="#contact">Contact</a>
+ <button id="pause">Pause</button>
+</nav>
+
+<main>
+<section id="home" data-form="0" class="dark" style="--ac:#f2b134">
+ <div class="stage1">
+ <div class="copy hero">
+  <h1 class="dm">Zitian<br>Chen</h1>
+  <p class="lede">I build AI agents, design the benchmarks that catch them failing, and test whether networks can keep learning after training ends.</p>
+  <dl class="aff">
+   <div><dt>Columbia University</dt><dd>MS in Artificial Intelligence · 2026–</dd></div>
+   <div><dt>Westlake University</dt><dd>Visiting student · 400-task benchmark for science agents</dd></div>
+   <div><dt>Ulster University</dt><dd>BEng Computer Science · First Class · Dean’s List</dd></div>
+   <div><dt>CaptchaArena</dt><dd>Co-author · ICLR 2027</dd></div>
+  </dl>
+  <p class="cta"><a class="btn solid" href="#captcha">See the work <span aria-hidden="true">→</span></a><a class="btn" href="#index">Papers &amp; CV ↓</a></p>
+ </div>
+ <div class="readout" aria-hidden="true"><p><b id="focusName">Cortex</b> · <span id="rdYaw">yaw +000°</span> · <span id="rdPitch">pitch −00°</span> · fsaverage5 · drag to rotate</p><p>The ring: seven research areas. Point at one to light it. Scroll to take the brain apart ↓</p></div>
+ </div>
+ <div class="scrubspace" aria-hidden="true"></div>
+</section>
+
+<section id="captcha" data-form="1" class="feat" style="--ac:#9c6b12">
+ <div class="copy">
+  <p class="theme"><b>01</b><span>CaptchaArena</span></p>
+  <h2 class="dm">LLM<br><em>agents</em></h2>
+  <p class="say">Most agent datasets keep only the final answer. CaptchaArena keeps every click, replayed and verified.</p>
+  <dl class="stats"><div><dt>50,000</dt><dd>verified trajectories</dd></div><div><dt>20</dt><dd>puzzle types</dd></div><div><dt>46,000</dt><dd>step-by-step reasoning traces</dd></div></dl>
+  <pre class="term" id="caTerm" aria-live="off"></pre>
+  <p class="links"><a href="https://arxiv.org/abs/2609.31957" target="_blank" rel="noopener">Paper ↗</a><a href="https://github.com/X0X0X00/CaptchaArena" target="_blank" rel="noopener">Code &amp; data ↗</a><button data-work="captcha">All 20 types</button></p>
+ </div>
+</section>
+
+<section id="prime" data-form="2" class="feat dark" style="--ac:#f2b134">
+ <div class="copy">
+  <p class="theme"><b>02</b><span>PRIME</span></p>
+  <h2 class="dm">AI for<br><em>Science</em></h2>
+  <p class="say">A science agent can report steps it never ran. My evaluation checks every claim against the execution log.</p>
+  <dl class="stats"><div><dt>400</dt><dd>benchmark tasks</dd></div><div><dt>10+</dt><dd>agents evaluated</dd></div></dl>
+  <pre class="term" id="prTerm" aria-live="off"></pre>
+  <p class="links"><button data-work="prime">My contribution</button><button data-note="bsb">The evaluation harness</button></p>
+ </div>
+</section>
+
+<section id="eeg" data-form="3" class="feat" style="--ac:#9c6b12">
+ <div class="copy">
+  <p class="theme"><b>03</b><span>EEG decoding</span></p>
+  <h2 class="dm">Neuro<em>AI</em><br><em>&amp; BCI</em></h2>
+  <p class="say">From one EEG response, my pipeline picks which of 200 images a person saw.</p>
+  <dl class="stats"><div><dt>0.5%</dt><dd>chance</dd></div><div><dt>3.2%</dt><dd>one response · 6×</dd></div><div><dt>16.5%</dt><dd>80 averaged · 33×</dd></div></dl>
+  <pre class="term" id="eegTerm" aria-live="off"></pre>
+  <p class="links"><button data-work="eeg">Study notes</button><button data-note="repeat">Why weighting didn’t help</button></p>
+ </div>
+</section>
+<section id="d131" data-form="4" class="feat dark" style="--ac:#f2b134">
+ <div class="copy">
+  <p class="theme"><b>04</b><span>D131</span></p>
+  <h2 class="dm">Learning<br><em>algorithms</em></h2>
+  <p class="say">Can a network represent the answer, and can training find it? I test the two separately, so a failure means something.</p>
+  <dl class="stats"><div><dt>42</dt><dd>runs, none dropped</dd></div><div><dt>13 / 29</dt><dd>learned / at chance</dd></div><div><dt>0 / 18</dt><dd>three-clue rungs</dd></div></dl>
+  <pre class="term" id="dTerm" aria-live="off"></pre>
+  <p class="links"><button data-note="d131">Study notes</button><button data-note="lsoc">What comes next</button></p>
+ </div>
+</section>
+<section id="index" data-form="5" class="list">
+ <div class="lhead">
+  <p class="kicker">Full index · every project, paper and the CV</p>
+  <h2 class="dm">Five directions,<br><em>one standard</em></h2>
+  <p class="say">A result counts only when the evidence is logged, replayed or held out. The same rule runs through agents, learning algorithms, science, tools and finance. Open any row for the details.</p>
+ </div>
+ <div class="rows" id="rows"></div>
+</section>
+
+<section id="contact" class="list dark" style="--ac:#f2b134">
+ <div class="lhead">
+  <h2 class="dm">Let’s<br><em>talk</em></h2>
+  <p class="say">Open to research and engineering roles across LLM agents, AI for science, NeuroAI, learning algorithms and ML systems.</p>
+ </div>
+ <div class="rows contactrows">
+  <a class="row" href="https://github.com/TeyeHanC" target="_blank" rel="noopener"><span class="d">GitHub</span><span class="t">github.com/TeyeHanC</span></a>
+  <a class="row" href="https://www.linkedin.com/in/zitian-chen-209ba7421" target="_blank" rel="noopener"><span class="d">LinkedIn</span><span class="t">linkedin.com/in/zitian-chen-209ba7421</span></a>
+ </div>
+ <footer><span>© 2026 Zitian Chen · New York</span><a href="#home">Back to top ↑</a></footer>
+</section>
+</main>
+
+<dialog aria-labelledby="dTitle"><div class="toolbar"><button id="back">← Back</button><span id="where"></span><button id="close" aria-label="Close">Close ×</button></div><div id="body" tabindex="0"></div></dialog>
+<noscript><style>#gl,#hit,#nodes{display:none}</style></noscript>
+<script src="notes.js?v=44"></script><script src="brain.js?v=3"></script><script src="body.js?v=31"></script><script src="ink-data.js?v=66"></script><script src="ink.js?v=73"></script><script src="app.js?v=127"></script>
+<script src="fx.js?v=1" defer></script><script src="plate.js?v=96"></script>
+</body></html>
