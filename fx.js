@@ -26,7 +26,7 @@ function count(dt){
 const boxes=[...document.querySelectorAll('main .copy, main .lhead')];
 boxes.forEach(b=>{[...b.children].forEach((c,i)=>c.style.setProperty('--i',i))});
 const io=new IntersectionObserver(es=>{for(const e of es){if(!e.isIntersecting)continue;const b=e.target;io.unobserve(b);b.classList.add('on');
- const h=b.querySelector('h1,h2');if(h)decode(h);b.querySelectorAll('.stats dt').forEach((d,i)=>setTimeout(()=>count(d),380+i*120))}},{threshold:.25});
+ b.querySelectorAll('.stats dt').forEach((d,i)=>setTimeout(()=>count(d),380+i*120))}},{threshold:.25});
 // the hero waits for the opening to end
 const start=()=>boxes.forEach(b=>io.observe(b));
 if(D.classList.contains('entering')){const mo=new MutationObserver(()=>{if(!D.classList.contains('entering')){mo.disconnect();start()}});mo.observe(D,{attributes:true,attributeFilter:['class']})}else start();
@@ -34,4 +34,15 @@ if(D.classList.contains('entering')){const mo=new MutationObserver(()=>{if(!D.cl
 const rio=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.add('on');rio.unobserve(e.target)}},{rootMargin:'0px 0px -8% 0px'});
 const watchRows=()=>document.querySelectorAll('#rows .row, #rows .group>h3, #rows .gh, .contactrows .row').forEach(r=>rio.observe(r));
 watchRows();setTimeout(watchRows,800);
+})();
+/* text clears out of the way before it reaches the name bar, so section changes pass through empty space */
+(()=>{
+const head=document.querySelector('header');let items=[],hb=70,queued=false;
+const collect=()=>{items=[...document.querySelectorAll('main section .copy>*, main .lhead>*')];hb=head.getBoundingClientRect().bottom};
+const run=()=>{queued=false;const H=innerHeight,band=Math.max(90,H*.14);
+ for(const e of items){const r=e.getBoundingClientRect();if(r.bottom<-50||r.top>H){continue}
+  const k=Math.min(1,Math.max(0,(r.top-hb)/band));const v=k>.995?'':`opacity(${k.toFixed(3)})`;if(e.style.filter!==v)e.style.filter=v;
+  e.style.pointerEvents=k<.3?'none':''}};
+const ask=()=>{if(!queued){queued=true;requestAnimationFrame(run)}};
+collect();run();addEventListener('scroll',ask,{passive:true});addEventListener('resize',()=>{collect();ask()});setTimeout(()=>{collect();ask()},1200);
 })();

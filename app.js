@@ -136,7 +136,7 @@ const BETWEEN=['brain → agents','agents → science','science → the brain','
 LAB.onMorph=(a,k)=>{btw.textContent=BETWEEN[a]||'';btw.style.opacity=k>0&&k<1&&BETWEEN[a]?String(Math.sin(Math.PI*k)**.7*.9):'0'};
 
 /* ---------- start the dots ---------- */
-const s=document.createElement('script');s.src='engine.js?v=112';s.onload=()=>{if(location.hash)route()};document.body.append(s);
+const s=document.createElement('script');s.src='engine.js?v=113';s.onload=()=>{if(location.hash)route()};document.body.append(s);
 const pauseBtn=$('#pause'),syncPause=()=>{pauseBtn.textContent=LAB.paused?'Play':'Pause'};
 pauseBtn.onclick=()=>{LAB.paused=!LAB.paused;syncPause()};setTimeout(syncPause,300);
 
@@ -246,7 +246,7 @@ function mvToy(){
   const f=P[frame];cx.strokeStyle='#9c6b12';cx.lineWidth=1.2;cx.beginPath();cx.arc(X(f[0]),Y(f[1]),9,0,7);cx.stroke();
   if(off!==0||fail){const hp=handle();cx.strokeStyle='rgba(156,107,18,.6)';cx.lineWidth=1;cx.beginPath();cx.moveTo(X(truth[20][0]),Y(truth[20][1]));cx.lineTo(X(hp[0]),Y(hp[1]));cx.stroke()}
   const hp=handle();cx.fillStyle='#9c6b12';cx.beginPath();cx.arc(X(hp[0]),Y(hp[1]),7,0,7);cx.fill();cx.strokeStyle='#fff';cx.lineWidth=2;cx.stroke();
-  cx.font='500 11px "Geist Mono",monospace';cx.fillStyle='#4f5564';cx.fillText(fail?'Cameras 1 and 3, frames 15–27 · drag':'Camera 1, frames 15–27 · drag',X(hp[0])+12,Y(hp[1])+4);
+  cx.font='500 11px "JetBrains Mono",monospace';cx.fillStyle='#4f5564';cx.fillText(fail?'Cameras 1 and 3, frames 15–27 · drag':'Camera 1, frames 15–27 · drag',X(hp[0])+12,Y(hp[1])+4);
   cx.fillStyle='#8a90a0';cx.fillText('dashed: true path',12,h-12);
   const Z=obs()[frame],ws=V[frame].map(v=>SIG*SIG/v),wm=Math.max(...ws);
   [...views.children].forEach((d,k)=>{const u=U[k],tp=u[0]*truth[frame][0]+u[1]*truth[frame][1],ep=u[0]*P[frame][0]+u[1]*P[frame][1],sx=v=>80+v*70,bad=Math.abs(Z[k]-tp)>4*SIG;
@@ -350,7 +350,7 @@ function wireDemo(id){
    AL=[[1,1,1,1,1,1],[1,1,.067,.07,1,.972],[.064,1,1,.066,.065,.066],[1,.057,.063,.066,.066,.065],[.054,.056,.052,.059,.062,.062],[.061,.065,.064,.061,.072,.063],[.065,.065,.065,.065,.065,.065]],SEED=['s14205','s14206','s14207'];
   $$('#g131 button',body).forEach(b=>b.onclick=()=>{$$('#g131 button',body).forEach(x=>x.classList.toggle('sel',x===b));const [r,c]=b.dataset.cell.split(',').map(Number),a=AL[r][c];
    $('#c131',body).textContent=`${LV[r]} · H = ${c<3?64:256} · init ${SEED[c%3]} · best checkpoint ${CK[r][c]} · test accuracy ${a.toFixed(3)} · ${a>.5?'learned':'at chance (0.0625)'}`})}
- if(id==='lsoc')seg(k=>{const svg=$('#lsocSvg',body);let h='';for(let p=0;p<8;p++){const a=p/8*Math.PI*2,x=150+55*Math.cos(a),y=75+55*Math.sin(a),q=(p+(k?3:1))%8,b=q/8*Math.PI*2;h+=`<circle cx="${x}" cy="${y}" r="7" fill="${p===0?'#9c6b12':'#0f3b47'}"/><line x1="${x}" y1="${y}" x2="${150+40*Math.cos(b)}" y2="${75+40*Math.sin(b)}" stroke="#8a90a0" stroke-width="1"/>`}svg.innerHTML=h+`<text x="10" y="18" font-size="11" fill="#4f5564" font-family="Geist Mono">${k?'Block B: each input maps three steps ahead':'Block A: each input maps one step ahead'}</text>`});
+ if(id==='lsoc')seg(k=>{const svg=$('#lsocSvg',body);let h='';for(let p=0;p<8;p++){const a=p/8*Math.PI*2,x=150+55*Math.cos(a),y=75+55*Math.sin(a),q=(p+(k?3:1))%8,b=q/8*Math.PI*2;h+=`<circle cx="${x}" cy="${y}" r="7" fill="${p===0?'#9c6b12':'#0f3b47'}"/><line x1="${x}" y1="${y}" x2="${150+40*Math.cos(b)}" y2="${75+40*Math.sin(b)}" stroke="#8a90a0" stroke-width="1"/>`}svg.innerHTML=h+`<text x="10" y="18" font-size="11" fill="#4f5564" font-family="JetBrains Mono">${k?'Block B: each input maps three steps ahead':'Block A: each input maps one step ahead'}</text>`});
  if(id==='paperlens')seg(k=>{$('#plTxt',body).innerHTML=k?'…as shown in prior work <mark>[3]</mark>, the effect holds across sites.\n\nPassage being judged: unchanged.':'…as shown in prior work [12], the effect holds across sites.\n\nPassage being judged: unchanged.'});
  if(id==='triangle')seg(k=>{$('#triTxt',body).innerHTML=k?'<p>The complete operation ran slower than dense computation at all three tested lengths on an RTX 3060. That met the stop rule set before the run.</p>':'<p>Output error on the first incoming triangle module, against a budget-matched baseline:</p><table><tr><th>Held-out protein</th><th>Error reduction</th></tr><tr><td>Protein 1</td><td>20.9%</td></tr><tr><td>Protein 2</td><td>19.3%</td></tr></table>'});
  if(id==='mveks')mvToy();

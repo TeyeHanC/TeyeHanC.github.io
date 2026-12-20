@@ -59,7 +59,7 @@
   for(let y=m,i=0;y<=H-m;y+=H/36,i++){const l=i%5?3:7;s.moveTo(m,y);s.lineTo(m+l,y)}
   for(const [x,y,dx,dy] of [[m,m,1,1],[W-m,m,-1,1],[m,H-m,1,-1],[W-m,H-m,-1,-1]]){s.moveTo(x,y+dy*14);s.lineTo(x,y);s.lineTo(x+dx*14,y)}
   s.stroke();
-  s.font='500 10.5px "Geist Mono",ui-monospace,monospace';s.fillStyle=ink+'.45)';s.textBaseline='top';
+  s.font='500 10.5px "JetBrains Mono",ui-monospace,monospace';s.fillStyle=ink+'.45)';s.textBaseline='top';
   s.fillText('PLATE 00 · NIGHT SKY · '+STARS.length.toLocaleString('en-US')+' stars',m+14,m+14);
   s.textAlign='right';s.fillStyle='rgba(242,177,52,.55)';s.fillText('ecliptic',W*.9,band(.92)[1]*H+.05*sin(PI*.92)*H-16)}
  const glow=document.createElement('canvas');glow.width=glow.height=64;{const s=glow.getContext('2d'),gr=s.createRadialGradient(32,32,0,32,32,32);
@@ -176,7 +176,7 @@
   {const la=appear*keep*(1-ease(T_TURN[1],T_SETTLE[1],t)),x=LONE[0]*W,y=LONE[1]*H,R=11+1.5*sin(t*1.6);
    if(la>0){g.globalAlpha=la;g.fillStyle='#f2b134';g.fillRect(x-2,y-2,4,4);g.strokeStyle='#f2b134';g.lineWidth=1;g.beginPath();g.arc(x,y,R,0,TAU);
     for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){g.moveTo(x+dx*(R+3),y+dy*(R+3));g.lineTo(x+dx*(R+9),y+dy*(R+9))}g.stroke();
-    g.globalAlpha=la*.7;g.font='500 10.5px "Geist Mono",ui-monospace,monospace';g.textBaseline='middle';g.textAlign='left';g.fillStyle='#f2b134';g.fillText('one star apart',x+R+14,y)}}
+    g.globalAlpha=la*.7;g.font='500 10.5px "JetBrains Mono",ui-monospace,monospace';g.textBaseline='middle';g.textAlign='left';g.fillStyle='#f2b134';g.fillText('one star apart',x+R+14,y)}}
   g.lineWidth=1;g.strokeStyle='#f4efe2';for(const [x,y,a,spike] of bright){if(!spike)continue;g.globalAlpha=a*.45;g.beginPath();g.arc(x,y,4+5*a,0,TAU);g.stroke()}
   if(B&&!pair&&t>=T_MORPH-.05)makePair(jx,jy);
   g.globalAlpha=1;

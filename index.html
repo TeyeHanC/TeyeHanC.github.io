@@ -8,10 +8,10 @@
 html.entering {background:#0a2c35}
 .entering body:before {content:"";position:fixed;inset:0;z-index:999;background:#0a2c35;pointer-events:none}
 #opening {position:fixed;inset:0;width:100%;height:100%;z-index:1000;pointer-events:none}
-#opening-cap {position:fixed;left:0;right:0;bottom:17vh;z-index:1001;margin:0;text-align:center;font:300 clamp(24px,2.6vw,40px)/1.25 "Geist",system-ui,sans-serif;letter-spacing:-.01em;color:#f6f1e8;pointer-events:none;padding:0 24px}
+#opening-cap {position:fixed;left:0;right:0;bottom:17vh;z-index:1001;margin:0;text-align:center;font:300 clamp(24px,2.6vw,40px)/1.25 "Space Grotesk",system-ui,sans-serif;letter-spacing:-.01em;color:#f6f1e8;pointer-events:none;padding:0 24px}
 #opening-cap span{display:inline-block;opacity:0;filter:blur(6px);translate:0 8px;transition:opacity .6s,filter .6s,translate .6s}
 #opening-cap.on span{opacity:1;filter:none;translate:0 0}
-#opening-skip {position:fixed;right:28px;bottom:24px;z-index:1001;font:500 11px "Geist Mono",monospace;letter-spacing:.06em;color:#9c9890;background:none;border:0;border-bottom:1px solid #3a3936;padding:4px 0;cursor:pointer}
+#opening-skip {position:fixed;right:28px;bottom:24px;z-index:1001;font:500 11px "JetBrains Mono",monospace;letter-spacing:.06em;color:#9c9890;background:none;border:0;border-bottom:1px solid #3a3936;padding:4px 0;cursor:pointer}
 #opening-skip:hover{color:#f6f1e8}
 .entering.in-orbit body:before {display:none}
 </style>
@@ -24,11 +24,11 @@ if ((!location.hash || location.hash==='#home') && !matchMedia('(prefers-reduced
   setTimeout(()=>document.documentElement.classList.remove('entering'),8600);
 }
 </script>
-<script defer src="opening.js?v=96"></script>
+<script defer src="opening.js?v=97"></script>
 <meta name="description" content="Zitian Chen, MS in Artificial Intelligence at Columbia. I build AI agents, design the benchmarks that catch them failing, and test whether networks can keep learning after training ends.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Doto:wght@600..900&family=Geist:wght@400..600&family=Geist+Mono:wght@400..600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=108"></head>
+<link href="https://fonts.googleapis.com/css2?family=Doto:wght@600..900&family=JetBrains+Mono:wght@400..700&family=Space+Grotesk:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=109"></head>
 <body data-form="0">
 <a class="skip" href="#index">Skip to the list</a>
 <div id="bands" aria-hidden="true"></div>
@@ -196,6 +196,6 @@ if ((!location.hash || location.hash==='#home') && !matchMedia('(prefers-reduced
 
 <dialog aria-labelledby="dTitle"><div class="toolbar"><button id="back">← Back</button><span id="where"></span><button id="close" aria-label="Close">Close ×</button></div><div id="body" tabindex="0"></div></dialog>
 <noscript><style>#gl,#hit,#nodes{display:none}</style></noscript>
-<script src="notes.js?v=44"></script><script src="brain.js?v=3"></script><script src="body.js?v=31"></script><script src="ink-data.js?v=66"></script><script src="ink.js?v=73"></script><script src="app.js?v=127"></script>
-<script src="fx.js?v=1" defer></script><script src="plate.js?v=96"></script>
+<script src="notes.js?v=44"></script><script src="brain.js?v=3"></script><script src="body.js?v=31"></script><script src="ink-data.js?v=66"></script><script src="ink.js?v=73"></script><script src="app.js?v=128"></script>
+<script src="fx.js?v=3" defer></script><script src="plate.js?v=97"></script>
 </body></html>

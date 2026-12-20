@@ -316,7 +316,7 @@ const prime=(()=>{
  const TX=new Float32Array(N*2),TT=new Uint8Array(N),COLS=19,CW=.1,ROWY=[.5,.26,.02,-.22];
  let textReady=false;
  function rasterText(){const S=400,cv=document.createElement('canvas');cv.width=COLS*40;cv.height=4*80;const g=cv.getContext('2d');
-  g.fillStyle='#000';g.font='600 46px "Geist Mono", ui-monospace, monospace';g.textAlign='center';g.textBaseline='middle';
+  g.fillStyle='#000';g.font='600 46px "JetBrains Mono", ui-monospace, monospace';g.textAlign='center';g.textBaseline='middle';
   for(let r=0;r<76;r++)g.fillText(SEQ[r],(r%COLS)*40+20,floor(r/COLS)*80+40);
   const d=g.getImageData(0,0,cv.width,cv.height).data,cells=Array.from({length:76},()=>[]);
   for(let y=0;y<cv.height;y+=1)for(let x=0;x<cv.width;x+=1){if(d[(y*cv.width+x)*4+3]<140)continue;const c=floor(x/40),rw=floor(y/80),r=rw*COLS+c;if(r<76)cells[r].push(x,y)}
