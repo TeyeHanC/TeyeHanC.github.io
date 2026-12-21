@@ -6,7 +6,7 @@ const NOTES=[
  {id:'captcha',title:'CaptchaArena',topic:'Agents',src:'',status:'ICLR 2027',go:'#captcha',
   q:'What does a dataset miss when it records only the final answer?',lead:'50,000 puzzles with verified interaction trajectories.'},
  {id:'prime',title:'PRIME',topic:'Agents',src:'Westlake',status:'Core contributor',go:'#prime',
-  q:'Did the agent actually run the experiment?',lead:'I designed a 400-task benchmark for biomedical agents.'},
+  q:'Did the agent actually run the experiment?',lead:'I designed a 400-task benchmark for science agents.'},
  {id:'eeg',title:'EEG image retrieval',topic:'Science',src:'Independent',status:'Study notes',go:'#eeg',
   q:'Can a brain response identify one image in 200?',lead:'3.2% from one trial. 16.5% after averaging 80.'},
  {id:'onlysignals',title:'OnlySignals',topic:'Applications',src:'Independent',status:'Working prototype',go:'#onlysignals',

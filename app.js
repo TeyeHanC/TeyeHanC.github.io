@@ -148,7 +148,7 @@ const PAPERS=[
  {d:'2026',t:'Does partial credit improve multi-step tool calling?',sub:'Course report · COMS 4705',p:'Columbia',note:'toolchain'},
  {d:'Fall 2026',t:'Forecasting intraday volatility',sub:'Course project · IEOR E4525',p:'Columbia',note:'intraday'}];
 const EXP=[
- {d:'2026',t:'Westlake University',sub:'Visiting student · AI agent engineering',p:'Hangzhou',more:['Built and maintained parts of PRIME’s Streamlit platform for scientific workflows.','Designed a 400-task benchmark and evaluated more than ten biomedical AI agents.','Traced failures through tool calls and execution logs with the team.']},
+ {d:'2026',t:'Westlake University',sub:'Visiting student · AI agent engineering',p:'Hangzhou',more:['Built and maintained parts of PRIME’s Streamlit platform for scientific workflows.','Designed a 400-task benchmark and evaluated more than ten AI science agents.','Traced failures through tool calls and execution logs with the team.']},
  {d:'2025 – 2026',t:'Hunan Normal University',sub:'Research assistant · Image ML and Brain Lab',p:'Changsha',more:['Standardized MRI and fMRI scans and metadata across public neuroimaging repositories.','Built a Flask preprocessing pipeline that distributed work across eight CPU cores.','Developed an interface for inspecting scans, annotating images and checking preprocessing results.']},
  {d:'Jun – Aug 2024',t:'Hunan Shoukang Pharmaceutical',sub:'IT intern',p:'Changsha',more:['Worked on a Java and MySQL manufacturing execution system, automated ERP data sync with Python and prepared Power BI dashboards.']},
  {d:'From 2025',t:'Chinese Students and Scholars Association',sub:'President · Ulster University',p:'Belfast',more:['Coordinated support for Chinese students at Ulster University.']}];
@@ -166,7 +166,7 @@ const NB=Object.fromEntries(NOTES.map(n=>[n.id,n]));
 // one line per row: what I did and what came out, every figure taken from the note it opens
 const ROW={
  captcha:'Co-authored a 50,000-puzzle dataset that keeps every action, verified by replay.',
- prime:'Designed the 400-task benchmark; evaluated 10+ biomedical agents against their execution logs.',
+ prime:'Designed the 400-task benchmark; evaluated 10+ science agents against their execution logs.',
  eeg:'Revised the retrieval pipeline: 3.4% → 16.5% top-1 among 200 images, 33× chance.',
  d131:'42 GRU runs on a task with a proven solution: 13 learned, none solved the three-clue rungs.',
  lsoc:'Next step: frozen parameters, shared local update rules, persistent state. Design stage.',
@@ -194,7 +194,7 @@ const rowHTML=(r,i,g)=>{const tag=r.href||r.jump?'a':'button',attr=r.jump?`href=
  return`<${tag} class="row" ${attr}><span class="d">${esc(r.d)}</span><span class="t">${esc(r.t)}<small>${esc(r.sub)}</small></span><span class="p">${esc(r.p)}</span></${tag}>`+(r.more?`<div class="more" id="m-${g}-${i}" hidden><ul>${r.more.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:'')};
 // skills: only what the CV or the project code shows
 const SKILLS=[
- ['LLM agents and evaluation','Tool-calling agents on the OpenAI API and PydanticAI; benchmark design (a 400-task benchmark for biomedical agents); harnesses that score saved responses and trace failures through tool calls and execution logs; supervised fine-tuning and partial-credit rewards for multi-step tool calling (team project); rule-based guards for agent actions'],
+ ['LLM agents and evaluation','Tool-calling agents on the OpenAI API and PydanticAI; benchmark design (a 400-task benchmark for science agents); harnesses that score saved responses and trace failures through tool calls and execution logs; supervised fine-tuning and partial-credit rewards for multi-step tool calling (team project); rule-based guards for agent actions'],
  ['Machine learning','PyTorch, JAX, Hugging Face, scikit-learn, XGBoost, NumPy, pandas; walk-forward validation for time series; recurrent networks and training-dynamics diagnostics; preregistered experiments with fixed seeds and held-out tests; Kalman smoothing'],
  ['Scientific data','MRI and fMRI standardisation across public repositories (incl. ADNI); EEG–image retrieval pipelines; protein structure prediction with Boltz'],
  ['Software and systems','Python, Java, SQL, TypeScript, R, MATLAB; FastAPI, Flask, Streamlit, SQLAlchemy, MySQL; Next.js, React, Angular, Flutter; WebRTC, MediaPipe; Docker, Git, Power BI'],
@@ -288,7 +288,7 @@ const WORK={
  prime:{title:'PRIME · my contribution',st:'Westlake University · 2026',q:'Did the agent actually run the experiment?',html:`
 <p>I worked on PRIME’s Streamlit platform and traced failures through tool calls and execution logs. The evaluation harness lets reviewers revisit a saved response without running the agent again.</p>
 <h3>What I did</h3>
-<ul><li>Built and maintained parts of the Streamlit platform for scientific workflows.</li><li>Designed a 400-task benchmark and evaluated more than ten biomedical AI agents.</li><li>Traced failures through tool calls and execution logs with the team.</li></ul>
+<ul><li>Built and maintained parts of the Streamlit platform for scientific workflows.</li><li>Designed a 400-task benchmark and evaluated more than ten AI science agents.</li><li>Traced failures through tool calls and execution logs with the team.</li></ul>
 <p>The example on the page is an illustration. No real task records or logs are shown.</p>
 <button class="related" data-note-link="bsb">The evaluation harness →</button>`,
   source:'PRIME manuscript in preparation. Code: private repository.'},
