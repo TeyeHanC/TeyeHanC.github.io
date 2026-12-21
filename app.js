@@ -26,7 +26,7 @@ addEventListener('scroll',()=>{tone();bandRects()},{passive:true});addEventListe
 // the ring is the whole map of the research: seven areas, each with the topics under it.
 // a click goes to the chapter that shows work in that area, or to the directions list
 const PREV=[['LLM agents','tool use · evaluation · safety','#captcha'],
- ['AI for Science','biomedical agents · proteins · virtual cells','#prime'],
+ ['AI for Science','science agents · benchmarks · structure prediction','#prime'],
  ['NeuroAI & BCI','EEG decoding · neuroimaging','#eeg'],
  ['Learning algorithms','training dynamics · continual learning','#d131'],
  ['Embodied AI','pose · avatars · interaction','#index'],
@@ -153,7 +153,7 @@ const EXP=[
  {d:'Jun – Aug 2024',t:'Hunan Shoukang Pharmaceutical',sub:'IT intern',p:'Changsha',more:['Worked on a Java and MySQL manufacturing execution system, automated ERP data sync with Python and prepared Power BI dashboards.']},
  {d:'From 2025',t:'Chinese Students and Scholars Association',sub:'President · Ulster University',p:'Belfast',more:['Coordinated support for Chinese students at Ulster University.']}];
 const EDU=[
- {d:'2026 – present',t:'Columbia University',sub:'MS in Artificial Intelligence · AI and Biomedical concentration',p:'New York'},
+ {d:'2026 – present',t:'Columbia University',sub:'MS in Artificial Intelligence',p:'New York'},
  {d:'2024 – 2026',t:'Ulster University',sub:'BEng Computer Science · First-Class Honours · Dean’s List 2024–25',p:'Belfast'}];
 // research directions: every project sits under one, the featured chapters included
 const DIRS=[
